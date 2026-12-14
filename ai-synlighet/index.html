@@ -64,6 +64,7 @@
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/hero.js" defer onerror="document.documentElement.classList.remove('hero-anim')"></script>
 <script src="assets/js/params.js" defer></script>
+<script src="assets/js/skjema.js" defer></script>
 <script src="assets/js/consent.js" defer></script>
 </head>
 <body>
@@ -313,8 +314,8 @@
   </div>
 </section>
 
-<!-- Book gjennomgangen. Typeform-embeden settes inn av params.js med
-     skjulte felter fra URL-en. Containeren har eksplisitt høyde i CSS. -->
+<!-- Book gjennomgangen. Eget skjema (erstattet Typeform i desember 2026),
+     sendes til Netlify Forms («ai-synlighet») av assets/js/skjema.js. -->
 <section class="seksjon seksjon--linje skjema" id="skjema" aria-labelledby="skjema-h" tabindex="-1">
   <div class="wrap to-kol">
     <div class="kol-tittel">
@@ -323,9 +324,28 @@
       <p class="skjema-ingress">Syv spørsmål, så velger du et tidspunkt. Vi kjører gjennomgangen før vi snakkes.</p>
     </div>
     <div class="kol-innhold">
-      <div class="embed embed--typeform" id="typeform-vert">
-        <noscript><div class="embed-melding"><div><p>Skjemaet trenger JavaScript for å vises. Slå på JavaScript og last siden på nytt.</p></div></div></noscript>
-      </div>
+      <form class="em-skjema" name="ai-synlighet" method="POST" data-netlify="true" netlify-honeypot="bot-felt"
+            data-em-skjema data-ok="/ai-synlighet/book" data-nei="/ai-synlighet/ikke-aktuelt"
+            data-ok-params="navn,epost,selskap,utm_source,utm_medium,utm_campaign,utm_content"
+            data-nei-hvis="drift=Under 1 år | kundebase=Underleverandør for et annet byrå">
+        <input type="hidden" name="form-name" value="ai-synlighet">
+        <p hidden><label>Ikke fyll ut: <input name="bot-felt"></label></p>
+        <label>Navn<input name="navn" autocomplete="name" required></label>
+        <label>E-post<input name="epost" type="email" autocomplete="email" required></label>
+        <label>Navnet på byrået deres<input name="selskap" autocomplete="organization" required></label>
+        <label>Har dere egen kundebase, eller jobber dere som underleverandør for et annet byrå?
+          <select name="kundebase" required><option value="">Velg</option><option>Egen kundebase</option><option>Underleverandør for et annet byrå</option></select></label>
+        <label>Hvor lenge har byrået vært i drift?
+          <select name="drift" required><option value="">Velg</option><option>Under 1 år</option><option>1 til 3 år</option><option>Mer enn 3 år</option></select></label>
+        <label>Hvor mange ansatte har byrået?
+          <select name="ansatte" required><option value="">Velg</option><option>1 til 5</option><option>6 til 20</option><option>Flere enn 20</option></select></label>
+        <label>Hvilken by eller region opererer byrået hovedsakelig i?<input name="region" required></label>
+        <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+        <input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="fbclid">
+        <input type="hidden" name="gclid"><input type="hidden" name="kvalifisert">
+        <button class="knapp" type="submit" data-tekst="Gå videre til tidspunkt">Gå videre til tidspunkt</button>
+        <p class="skjema-feil" role="alert" hidden>Noe gikk galt. Prøv igjen, eller send oss en e-post på post@elevatemarketing.no.</p>
+      </form>
     </div>
   </div>
 </section>

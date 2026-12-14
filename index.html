@@ -65,18 +65,15 @@
 </head>
 <body>
 
-<!-- CTA-ene åpner Typeform (skjema nzIBCOAn) som popup via embed.js. UTM-ene
-     (utm_source, utm_campaign, utm_content, angle) sendes gjennom til Typeform
-     hidden fields med data-tf-transitive-search-params. Uten JS faller lenken
-     tilbake til skjemaet i full side. Typeform-endings router videre: kvalifisert
-     -> /takk (GEOAuditKvalifisert fyres KUN der), ikke-kvalifisert -> /ikke-aktuell. -->
+<!-- CTA-ene peker til skjemaet nederst (#skjema). Skjemaet sendes til Netlify
+     Forms («geo-audit») av js/skjema.js, som så sender videre: kvalifisert
+     -> /takk (GEOAuditKvalifisert fyres KUN der), ikke-kvalifisert -> /ikke-aktuell.
+     Erstattet Typeform-skjemaet nzIBCOAn i desember 2026. -->
 
 <header class="topbar">
   <div class="wrap">
     <a class="wordmark" href="#top">Elevate<span>.</span></a>
-    <a class="btn btn-outline" href="https://w4kqaqa1bsa.typeform.com/to/nzIBCOAn"
-       data-tf-popup="nzIBCOAn" data-tf-transitive-search-params="utm_source,utm_campaign,utm_content,angle"
-       data-tf-medium="snippet" data-tf-iframe-props="title=Gratis GEO-audit">Start gratis audit</a>
+    <a class="btn btn-outline" href="#skjema">Start gratis audit</a>
   </div>
 </header>
 
@@ -88,9 +85,7 @@
     <h1 id="hero-h1">Kundene spør AI. <em>Nevnes dere?</em></h1>
     <p class="lead hero-lead">Gratis GEO-audit som viser om ChatGPT, Gemini og Google AI nevner bedriften din når kundene spør, og hva som skal til for å bli nevnt.</p>
     <div class="hero-cta">
-      <a class="btn btn-primary" href="https://w4kqaqa1bsa.typeform.com/to/nzIBCOAn"
-         data-tf-popup="nzIBCOAn" data-tf-transitive-search-params="utm_source,utm_campaign,utm_content,angle"
-         data-tf-medium="snippet" data-tf-iframe-props="title=Gratis GEO-audit">Start gratis audit</a>
+      <a class="btn btn-primary" href="#skjema">Start gratis audit</a>
       <p class="hero-qualifier">For servicebedrifter i hele Norge med 10+ ansatte eller 15+ MNOK i omsetning.</p>
     </div>
   </div>
@@ -402,14 +397,44 @@
   </div>
 </section>
 
-<section class="section-outer final-cta">
+<section class="section-outer final-cta" id="skjema" tabindex="-1">
   <div class="wrap">
     <p class="eyebrow">Gratis GEO-audit</p>
     <h2>Finn ut om AI anbefaler <em>dere.</em></h2>
-    <a class="btn btn-primary" href="https://w4kqaqa1bsa.typeform.com/to/nzIBCOAn"
-       data-tf-popup="nzIBCOAn" data-tf-transitive-search-params="utm_source,utm_campaign,utm_content,angle"
-       data-tf-medium="snippet" data-tf-iframe-props="title=Gratis GEO-audit">Start gratis audit</a>
     <p class="hero-qualifier">For servicebedrifter i hele Norge med 10+ ansatte eller 15+ MNOK i omsetning. 2 minutter skjema, 30 minutters gjennomgang.</p>
+    <form class="em-skjema" name="geo-audit" method="POST" data-netlify="true" netlify-honeypot="bot-felt"
+          data-em-skjema data-ok="/takk" data-nei="/ikke-aktuell"
+          data-nei-hvis="ansatte=Under 10 &amp; omsetning=Under 15 MNOK | type=Annet">
+      <input type="hidden" name="form-name" value="geo-audit">
+      <p hidden><label>Ikke fyll ut: <input name="bot-felt"></label></p>
+      <label>Navn<input name="navn" autocomplete="name" required></label>
+      <label>E-post<input name="epost" type="email" autocomplete="email" required></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required></label>
+      <label>Bedriftens navn<input name="selskap" autocomplete="organization" required></label>
+      <label>Nettside<input name="nettside" type="text" inputmode="url" placeholder="bedrift.no" required></label>
+      <label>Hva slags bedrift er dere?
+        <select name="type" required>
+          <option value="">Velg</option>
+          <option>Servicebedrift (håndverk, transport, rengjøring o.l.)</option>
+          <option>Rådgivning eller profesjonelle tjenester</option>
+          <option>Helse eller klinikk</option>
+          <option>Annet</option>
+        </select></label>
+      <label>Antall ansatte
+        <select name="ansatte" required>
+          <option value="">Velg</option><option>Under 10</option><option>10 til 49</option><option>50 eller flere</option>
+        </select></label>
+      <label>Omsetning i fjor
+        <select name="omsetning" required>
+          <option value="">Velg</option><option>Under 15 MNOK</option><option>15 til 50 MNOK</option><option>Over 50 MNOK</option>
+        </select></label>
+      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign">
+      <input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="angle">
+      <input type="hidden" name="fbclid"><input type="hidden" name="gclid"><input type="hidden" name="kvalifisert">
+      <button class="btn btn-primary" type="submit" data-tekst="Start gratis audit">Start gratis audit</button>
+      <p class="skjema-feil" role="alert" hidden>Noe gikk galt. Prøv igjen, eller send oss en e-post på post@elevatemarketing.no.</p>
+      <p class="skjema-liten">Vi bruker svarene bare til å forberede gjennomgangen.</p>
+    </form>
   </div>
 </section>
 
@@ -425,8 +450,7 @@
 
 <script src="js/geo-sb.js" defer></script>
 
-<!-- Typeform popup-embed (åpner skjema fra CTA-ene; UTM-passthrough via data-attributtene) -->
-<script src="https://embed.typeform.com/next/embed.js"></script>
+<script src="js/skjema.js" defer></script>
 
 </body>
 </html>
