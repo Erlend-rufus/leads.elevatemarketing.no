@@ -3,61 +3,126 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Skadebegrensning og tømrer i Bergen – Servicealliansen</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c2430;line-height:1.55}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{border-bottom:1px solid #e5e8ec}header .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
-.logo{font-weight:800;letter-spacing:.2px}.logo span{color:#c0392b}
-.hero{background:#14233a;color:#fff;padding:72px 0}
-.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
-h1{font-size:clamp(30px,4vw,44px);line-height:1.15;margin:0 0 16px}
-.lead{font-size:18px;opacity:.9;margin:0 0 24px}
-.ticks{list-style:none;padding:0;margin:0}.ticks li{padding-left:28px;position:relative;margin:8px 0}
-.ticks li:before{content:"✓";position:absolute;left:0;color:#f2b134;font-weight:700}
-form{background:#fff;color:#1c2430;border-radius:10px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-form h2{margin:0 0 12px;font-size:20px}label{display:block;font-size:14px;margin:10px 0 4px}
-input,select,textarea{width:100%;padding:10px;border:1px solid #c9ced6;border-radius:6px;font:inherit}
-.consent{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:14px 0}.consent input{width:auto;margin-top:4px}
-button{width:100%;background:#c0392b;color:#fff;border:0;border-radius:6px;padding:14px;font-size:16px;font-weight:700;cursor:pointer}
-section{padding:64px 0}section h2{font-size:28px;margin:0 0 24px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{background:#f4f6f8;border-radius:10px;padding:24px}
-.step b{display:block;color:#c0392b;font-size:14px;margin-bottom:6px}
-.alt{background:#f4f6f8}.ph{color:#8a6d1f;background:#fff6d8;padding:2px 6px;border-radius:4px;font-size:13px}
-footer{background:#14233a;color:#cfd6df;padding:32px 0;font-size:14px}
-@media(max-width:800px){.hero .wrap,.steps{grid-template-columns:1fr}}
+:root{--blue:#0a3d73;--blue-d:#072a50;--blue-l:#e8f0f9;--ink:#14202e;--mut:#5b6878;--line:#dfe5ec;--acc:#1a73c8}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);line-height:1.6;font-size:17px;background:#fff}
+a{color:var(--acc)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+/* header */
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.mark{width:38px;height:38px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand b{font-size:19px;letter-spacing:-.2px}.brand small{display:block;font-size:12px;color:var(--mut);font-weight:500;margin-top:-2px}
+.hcall{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.hcall span{font-size:12px;color:var(--mut);font-weight:500;display:block;text-align:right}
+.hcall strong{font-size:18px;color:var(--blue)}
+/* hero */
+.hero{position:relative;background:linear-gradient(160deg,var(--blue-d) 0%,var(--blue) 70%,#0f4f8f 100%);color:#fff;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-180px;top:-180px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.08),rgba(255,255,255,0) 70%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;padding-top:80px;padding-bottom:88px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;letter-spacing:.3px;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5fd38d;display:inline-block}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-1px;margin:0 0 20px;font-weight:800}
+.lead{font-size:19px;color:rgba(255,255,255,.86);margin:0 0 32px;max-width:540px}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.ticks li{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:rgba(255,255,255,.92)}
+.ticks svg{flex:none;margin-top:2px}
+/* form card */
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:32px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.04)}
+.card h2{margin:0 0 4px;font-size:22px;letter-spacing:-.3px}
+.card .sub{margin:0 0 20px;color:var(--mut);font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#2a3644}
+.f{margin-bottom:14px}
+input,select{width:100%;padding:12px 14px;border:1px solid #cfd7e1;border-radius:9px;font:inherit;font-size:15px;background:#fbfcfd;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus{outline:0;border-color:var(--acc);box-shadow:0 0 0 3px rgba(26,115,200,.15);background:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut);margin:6px 0 18px;line-height:1.45}
+.consent input{width:18px;height:18px;margin-top:1px;flex:none}
+.consent label{font-weight:400;margin:0;color:var(--mut)}
+button{width:100%;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;transition:background .15s}
+button:hover{background:var(--blue-d)}
+.trust{display:flex;justify-content:center;gap:6px;align-items:center;margin-top:14px;font-size:12px;color:var(--mut)}
+/* sections */
+section{padding:96px 0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc);margin:0 0 10px}
+section h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.6px;line-height:1.15;margin:0 0 14px}
+.intro{color:var(--mut);max-width:620px;margin:0 0 48px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s}
+.step{position:relative;padding:32px 28px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.step:before{counter-increment:s;content:"0" counter(s);display:block;font-size:14px;font-weight:800;color:var(--acc);margin-bottom:18px;letter-spacing:1px}
+.step h3{margin:0 0 8px;font-size:19px}.step p{margin:0;color:var(--mut);font-size:15px}
+.alt{background:#f5f8fb}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.who{display:grid;gap:14px}
+.who div{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;font-weight:600}
+.who em{font-style:normal;width:40px;height:40px;border-radius:10px;background:var(--blue-l);display:grid;place-items:center;flex:none}
+.cta{background:var(--blue);color:#fff;border-radius:18px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+.cta h2{color:#fff;margin:0 0 6px}.cta p{margin:0;color:rgba(255,255,255,.8)}
+.btn{display:inline-block;background:#fff;color:var(--blue);text-decoration:none;font-weight:700;padding:15px 26px;border-radius:10px;white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.hero .wrap,.split{grid-template-columns:1fr;gap:40px}.hero .wrap{padding-top:48px;padding-bottom:56px}.steps{grid-template-columns:1fr}.cta{flex-direction:column;align-items:flex-start;padding:32px}section{padding:64px 0}.hcall span{display:none}}
+@media(max-width:480px){.row{grid-template-columns:1fr}.card{padding:24px}}
 </style></head><body>
-<!-- UTKAST: teaser for Servicealliansen. Ingen sporing. Skjemaet er ikke koblet til. -->
-<header><div class="wrap"><div class="logo">Service<span>alliansen</span></div><div>Avdeling Bergen (Godvik)</div></div></header>
+<!-- UTKAST: teaser for Servicealliansen. Ingen sporing. -->
+<header><div class="wrap">
+<a class="brand" href="#"><div class="mark">SA</div><div><b>Servicealliansen</b><small>Avdeling Bergen</small></div></a>
+<a class="hcall" href="tel:02485"><div><span>Ring oss</span><strong>02485</strong></div></a>
+</div></header>
+
 <div class="hero"><div class="wrap">
 <div>
-<h1>Skadebegrensning og tømrerarbeid i Bergen – vi rykker ut og tar jobben hele veien</h1>
-<p class="lead">Servicealliansen sikrer skadestedet, begrenser skaden og utfører utbedringen. Én kontakt fra første telefon til ferdig jobb.</p>
+<div class="pill"><i></i>Skadebegrensning og tømrer · Bergen</div>
+<h1>Når skaden har skjedd, tar vi jobben hele veien.</h1>
+<p class="lead">Vi sikrer skadestedet, begrenser skaden og utbedrer etterpå. Dere har én kontakt fra første telefon til ferdig jobb.</p>
 <ul class="ticks">
-<li>Rask utrykning og sikring av skadested <span class="ph">PLASSHOLDER: responstid</span></li>
-<li>Tømrere med lokal avdeling i Godvik</li>
-<li>Tilleggsarbeid kan tas samtidig med forsikringsutbedringen, med eget tilbud</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="rgba(255,255,255,.15)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Rask sikring av skadested ved vann, brann og innbrudd<!-- PLACEHOLDER: konkret responstid hvis Servicealliansen kan love en --></li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="rgba(255,255,255,.15)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Egne tømrere med lokal avdeling i Godvik</li>
+<li><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="rgba(255,255,255,.15)"/><path d="M7 12.5l3 3 7-7" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Tilleggsarbeid kan tas samtidig, med eget tilbud</li>
 </ul>
 </div>
-<form name="sa-skade-bergen" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="?sendt=1#meld">
+<form class="card" name="sa-skade-bergen" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="?sendt=1#meld">
 <input type="hidden" name="form-name" value="sa-skade-bergen">
 <p style="display:none"><label>Ikke fyll ut: <input name="bot-field"></label></p>
 <h2 id="meld">Meld oppdrag</h2>
-<label for="f-navn">Navn</label><input id="f-navn" name="navn" autocomplete="name" required>
-<label for="f-firma">Firma</label><input id="f-firma" name="firma" autocomplete="organization">
-<label for="f-tlf">Telefon</label><input id="f-tlf" name="telefon" type="tel" autocomplete="tel" required>
-<label for="f-epost">E-post</label><input id="f-epost" name="epost" type="email" autocomplete="email" required>
-<label for="f-adr">Adresse for oppdraget</label><input id="f-adr" name="adresse">
-<label for="f-type">Hva gjelder det?</label><select id="f-type" name="type"><option>Skadebegrensning</option><option>Tømrerarbeid</option><option>Annet</option></select>
-<div class="consent"><input type="checkbox" id="c" name="samtykke" value="ja" required><label for="c" style="margin:0">Jeg samtykker til at Servicealliansen kontakter meg om denne forespørselen. Les <a href="#"><!-- PLACEHOLDER: lenke til personvernerklæring -->personvernerklæringen</a>.</label></div>
-<button>Meld oppdrag</button>
+<p class="sub">Vi tar kontakt så snart vi har sett på saken.</p>
+<div class="row"><div class="f"><label for="f-navn">Navn</label><input id="f-navn" name="navn" autocomplete="name" required></div>
+<div class="f"><label for="f-firma">Firma</label><input id="f-firma" name="firma" autocomplete="organization"></div></div>
+<div class="row"><div class="f"><label for="f-tlf">Telefon</label><input id="f-tlf" name="telefon" type="tel" autocomplete="tel" required></div>
+<div class="f"><label for="f-epost">E-post</label><input id="f-epost" name="epost" type="email" autocomplete="email" required></div></div>
+<div class="f"><label for="f-adr">Adresse for oppdraget</label><input id="f-adr" name="adresse"></div>
+<div class="f"><label for="f-type">Hva gjelder det?</label><select id="f-type" name="type"><option>Skadebegrensning</option><option>Tømrerarbeid</option><option>Annet</option></select></div>
+<div class="consent"><input type="checkbox" id="c" name="samtykke" value="ja" required><label for="c">Jeg samtykker til at Servicealliansen kontakter meg om denne forespørselen. Les <a href="#"><!-- PLACEHOLDER: lenke til personvernerklæring -->personvernerklæringen</a>.</label></div>
+<button>Send henvendelse</button>
+<div class="trust"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="2" stroke="#5b6878" stroke-width="2"/><path d="M8 11V8a4 4 0 018 0v3" stroke="#5b6878" stroke-width="2"/></svg>Opplysningene brukes kun til å svare deg</div>
 </form>
-<script>if(location.search.indexOf('sendt=1')>-1){var f=document.querySelector('form[name=sa-skade-bergen]');f.innerHTML='<h2 id="meld">Takk!</h2><p>Vi har mottatt henvendelsen og tar kontakt så snart vi kan.</p>';}</script>
+<script>if(location.search.indexOf('sendt=1')>-1){var f=document.querySelector('form[name=sa-skade-bergen]');f.innerHTML='<h2 id="meld">Takk!</h2><p class="sub">Vi har mottatt henvendelsen og tar kontakt så snart vi kan.</p>';}</script>
 </div></div>
-<section><div class="wrap"><h2>Slik jobber vi</h2><div class="steps">
-<div class="step"><b>1</b>Dere melder skaden.</div>
-<div class="step"><b>2</b>Vi sikrer skadestedet og dokumenterer.</div>
-<div class="step"><b>3</b>Vi utbedrer og rapporterer tilbake.</div>
+
+<section><div class="wrap">
+<p class="eyebrow">Slik jobber vi</p>
+<h2>Fra melding til ferdig utbedring</h2>
+<p class="intro">Samme team følger saken hele veien, så ingenting faller mellom to stoler.</p>
+<div class="steps">
+<div class="step"><h3>Dere melder skaden</h3><p>Ring 02485 eller send skjemaet. Vi avklarer omfang og hva som haster.</p></div>
+<div class="step"><h3>Vi sikrer og dokumenterer</h3><p>Skadestedet sikres for å hindre mer skade, og alt dokumenteres for forsikringen.</p></div>
+<div class="step"><h3>Vi utbedrer og rapporterer</h3><p>Tømrerne våre gjør jobben ferdig, og dere får en ryddig rapport tilbake.</p></div>
 </div></div></section>
-<section class="alt"><div class="wrap"><h2>For forsikringsselskaper, borettslag og bedrifter</h2>
-<p>Ryddig dokumentasjon, tydelig kommunikasjon og én kontaktperson per sak. <span class="ph">PLASSHOLDER: samarbeidspartnere, hvis de kan nevnes</span></p></div></section>
-<footer><div class="wrap">Servicealliansen – 18 avdelinger i hele Norge. Avdeling Bergen: Janaflaten 15, 5179 Godvik. <span class="ph">PLASSHOLDER: telefon avdeling Bergen</span></div></footer>
+
+<section class="alt"><div class="wrap split">
+<div><p class="eyebrow">Hvem vi jobber for</p><h2>For forsikringsselskaper, borettslag og bedrifter</h2>
+<p class="intro" style="margin:0">Ryddig dokumentasjon, tydelig kommunikasjon og én kontaktperson per sak.<!-- PLACEHOLDER: samarbeidspartnere, hvis de kan nevnes --></p></div>
+<div class="who">
+<div><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" stroke="#0a3d73" stroke-width="2" stroke-linejoin="round"/></svg></em>Forsikringsselskaper</div>
+<div><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 21V9l9-6 9 6v12M9 21v-6h6v6" stroke="#0a3d73" stroke-width="2" stroke-linejoin="round"/></svg></em>Borettslag og sameier</div>
+<div><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="4" y="3" width="16" height="18" rx="1" stroke="#0a3d73" stroke-width="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2" stroke="#0a3d73" stroke-width="2"/></svg></em>Bedrifter og offentlige bygg</div>
+</div></div></section>
+
+<section><div class="wrap"><div class="cta">
+<div><h2>Har det skjedd noe nå?</h2><p>Ring oss, så avklarer vi hva som haster.</p></div>
+<a class="btn" href="tel:02485">Ring 02485</a>
+</div></div></section>
+
+<footer><div class="wrap"><div><b style="color:var(--ink)">Servicealliansen</b> · Avdeling Bergen, Janaflaten 15, 5179 Godvik</div><div>Del av et nettverk i hele landet</div></div></footer>
 </body></html>
