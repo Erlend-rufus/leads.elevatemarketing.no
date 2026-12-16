@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Opplasting – Malermesterfirma Emberland</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1b2430;background:#f4f5f7}
+.w{max-width:680px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px}p.l{color:#4b5563;margin:0 0 28px}
+.c{background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:24px;margin-bottom:20px}
+h2{font-size:18px;margin:0 0 12px}ul{margin:0;padding-left:20px}li{margin:4px 0}
+label{display:block;font-weight:600;margin:16px 0 6px}small{font-weight:400;color:#6b7280}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:10px 12px;border:1px solid #cfd4da;border-radius:8px;font:inherit}
+input[type=file]{width:100%;padding:10px;border:1px dashed #9aa3ad;border-radius:8px;background:#fafbfc}
+button{margin-top:24px;width:100%;padding:14px;border:0;border-radius:8px;background:#1b2430;color:#fff;font:600 16px system-ui;cursor:pointer}
+.n{font-size:14px;color:#6b7280;margin-top:12px}.h{display:none}
+</style></head><body><div class="w">
+<h1>Opplasting til kampanjesiden – Malermesterfirma Emberland</h1>
+<p class="l">Her laster dere opp det vi trenger for å gjøre kampanjesiden klar til oppstart etter nyttår. Dere kan sende flere ganger, så send gjerne det dere har nå og resten senere.</p>
+<div class="c"><h2>Dette trenger vi</h2><ul>
+<li>Logo, helst som SVG eller PDF (PNG går også)</li>
+<li>5–10 bilder fra ekte prosjekter (helst egne bilder, ikke fra nettet)</li>
+<li>E-postadressen som skal få henvendelsene</li>
+<li>Telefonnummer som skal stå på siden</li>
+<li>Område dere dekker</li>
+<li>Sertifiseringer eller merker dere har lov til å vise</li></ul></div>
+<form class="c" name="opplasting-emberland" method="POST" action="takk.html" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="bot-felt">
+<input type="hidden" name="form-name" value="opplasting-emberland">
+<p class="h"><label>Ikke fyll ut: <input name="bot-felt"></label></p>
+<label for="navn">Navnet ditt</label><input id="navn" type="text" name="navn" required>
+<label for="logo">Logo</label><input id="logo" type="file" name="logo" accept=".svg,.pdf,.png,.jpg,.jpeg,.eps,.ai">
+<label for="b1">Bilder <small>(én fil per felt)</small></label>
+<input id="b1" type="file" name="bilde-1" accept="image/*"><br><br>
+<input type="file" name="bilde-2" accept="image/*"><br><br>
+<input type="file" name="bilde-3" accept="image/*"><br><br>
+<input type="file" name="bilde-4" accept="image/*"><br><br>
+<input type="file" name="bilde-5" accept="image/*">
+<label for="epost">E-post som skal få henvendelsene</label><input id="epost" type="email" name="epost-henvendelser">
+<label for="tlf">Telefonnummer på siden</label><input id="tlf" type="tel" name="telefon">
+<label for="omr">Område dere dekker</label><input id="omr" type="text" name="omrade">
+<label for="sert">Sertifiseringer og merker <small>(valgfritt)</small></label><textarea id="sert" name="sertifiseringer" rows="3"></textarea>
+<label for="annet">Noe annet vi bør vite? <small>(valgfritt)</small></label><textarea id="annet" name="annet" rows="3"></textarea>
+<button type="submit">Send inn</button>
+<p class="n">Maks 8 MB per innsending. Har dere flere eller større bilder, kan dere sende flere ganger.</p>
+</form></div>
+<script>document.querySelector('form').addEventListener('submit',function(e){var t=0;this.querySelectorAll('input[type=file]').forEach(function(i){if(i.files[0])t+=i.files[0].size});if(t>8e6){e.preventDefault();alert('Filene er til sammen over 8 MB. Send færre bilder nå og resten i en ny innsending.')}});</script>
+</body></html>
