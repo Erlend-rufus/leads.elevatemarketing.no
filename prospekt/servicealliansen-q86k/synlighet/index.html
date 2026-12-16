@@ -54,11 +54,46 @@ h2{color:var(--navy);font-size:24px;margin:0 0 8px}
 .note{background:#fff8e6;border:1px solid #f0d98a;border-radius:10px;padding:16px 18px;font-size:14px;margin:56px 0}
 footer{margin-top:72px;padding:28px 0;background:var(--navy);color:#fff;font-size:13px}
 @media(max-width:700px){.screen{grid-template-columns:1fr}.side{display:none}.banner{grid-template-columns:1fr}.banner .ph{display:none}}
+
+.story{background:var(--navy);border-radius:16px;position:relative;height:440px;overflow:hidden;color:#fff;margin-bottom:8px}
+.story .lbl{position:absolute;font-size:13px;opacity:.8;letter-spacing:.02em}
+.sc{position:absolute;top:70px;width:300px;height:250px}
+.sa-off{left:40px}.ins-off{right:40px}
+.bld{position:absolute;bottom:0;width:100%;height:200px;background:#0d3a6e;border-radius:8px 8px 0 0}
+.bld .win{position:absolute;width:44px;height:30px;background:#1f5591;border-radius:3px}
+.desk{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:170px;height:100px;background:#fff;border-radius:6px;border:6px solid #1d1f23}
+.desk .mini{position:absolute;inset:8px;background:var(--navy);border-radius:2px;transform-origin:left;animation:draw 12s infinite}
+.ok{position:absolute;left:200px;top:40px;white-space:nowrap;background:#fff;color:var(--navy);font-size:13px;font-weight:600;padding:8px 12px;border-radius:14px 14px 14px 2px;opacity:0;animation:ok 12s infinite}
+.fly{position:absolute;left:150px;top:170px;width:120px;height:63px;background:#fff;border-radius:4px;padding:6px;opacity:0;offset-path:path("M0,0 C220,-120 480,-120 690,10");animation:fly 12s infinite;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.fly i{display:block;height:100%;background:var(--navy) url(../img/logo-white-real.png) 8px 8px/60px no-repeat;border-radius:2px}
+.screens{position:absolute;right:70px;top:150px;display:flex;gap:10px;align-items:flex-end;opacity:0;animation:land 12s infinite}
+.lap{width:150px;height:95px;background:#f4f2ee;border:5px solid #1d1f23;border-radius:6px;padding:6px}
+.lap i,.mob i{display:block;background:var(--navy) url(../img/logo-white-real.png) 6px 6px/44px no-repeat;border-radius:2px}
+.lap i{height:50px;margin-top:12px}.mob{width:52px;height:96px;background:#fff;border:4px solid #1d1f23;border-radius:10px;padding:16px 4px}.mob i{height:40px}
+.steps{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;gap:22px;font-size:12.5px}
+.steps span{opacity:.35;animation:st 12s infinite}.steps span:nth-child(2){animation-delay:3s}.steps span:nth-child(3){animation-delay:6s}.steps span:nth-child(4){animation-delay:9s}
+@keyframes draw{0%{transform:scaleX(0)}15%,100%{transform:scaleX(1)}}
+@keyframes ok{0%,18%{opacity:0;transform:translateY(6px)}24%,92%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes fly{0%,48%{opacity:0;offset-distance:0%}50%{opacity:1;offset-distance:0%}70%{opacity:1;offset-distance:100%;transform:scale(1)}76%,100%{opacity:0;offset-distance:100%;transform:scale(.4)}}
+@keyframes land{0%,74%{opacity:0;transform:translateY(12px)}80%,96%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes st{0%{opacity:.35}2%,22%{opacity:1}25%,100%{opacity:.35}}
+@media(max-width:1060px){.story{width:1000px;zoom:calc(min(100vw - 48px, 1000px) / 1000px)}}
+@media(prefers-reduced-motion:reduce){.story *{animation:none!important}.ok,.screens{opacity:1}.desk .mini{transform:none}.fly{display:none}.steps span{opacity:1}}
 </style></head><body>
 <header><div class="wrap"><img src="../img/logo-navy.png" alt="Servicealliansen" width="160" height="30"></div></header>
 <main class="wrap">
 <h1>Synlighet der skadebehandlerne er</h1>
 <p class="lead">Skadebehandlere søker ikke etter leverandører i Google. Derfor går vi til dem: annonser som viser Servicealliansen i feeden og på nettsidene de leser i løpet av arbeidsdagen, slik at navnet sitter når neste skade skal fordeles.</p>
+
+
+<div class="story" aria-label="Annonsen lages hos Servicealliansen, godkjennes og vises for skadebehandlere i Oslo">
+<div class="sc sa-off"><div class="lbl">Servicealliansen, Bergen</div><div class="bld" style="height:170px"><div class="win" style="left:20px;top:20px"></div><div class="win" style="left:236px;top:20px"></div></div><div class="desk"><div class="mini"></div></div><div class="ok">Anders: «Ser bra ut, kjør!»</div></div>
+<div class="sc ins-off"><div class="lbl" style="right:0">Forsikringsselskap, Oslo</div><div class="bld"><div class="win" style="left:20px;top:20px"></div><div class="win" style="left:80px;top:20px"></div><div class="win" style="left:140px;top:20px"></div><div class="win" style="left:200px;top:20px"></div><div class="win" style="left:20px;top:64px"></div><div class="win" style="left:236px;top:64px"></div></div></div>
+<div class="fly"><i></i></div>
+<div class="screens"><div class="lap"><i></i></div><div class="mob"><i></i></div></div>
+<div class="steps"><span>1. Vi lager annonsen</span><span>2. Dere godkjenner</span><span>3. Den går til Oslo</span><span>4. Skadebehandleren ser den</span></div>
+</div>
+<p class="cap" style="text-align:left;margin-bottom:0">Illustrasjon. Hvor annonsen vises, styres av målrettingen beskrevet under.</p>
 
 <div class="step"><div class="num">1</div><div><h2>Banneret</h2><p>Ett enkelt budskap og én tydelig avsender. Vi lager flere varianter per tjeneste og bytter dem jevnlig, så annonsen ikke blir til tapet.</p></div></div>
 <div class="stage"><div>
