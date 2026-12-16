@@ -26,20 +26,22 @@ button{margin-top:24px;width:100%;padding:14px;border:0;border-radius:8px;backgr
 <input type="hidden" name="form-name" value="opplasting-emberland">
 <p class="h"><label>Ikke fyll ut: <input name="bot-felt"></label></p>
 <label for="navn">Navnet ditt</label><input id="navn" type="text" name="navn" required>
-<label for="logo">Logo</label><input id="logo" type="file" name="logo" accept=".svg,.pdf,.png,.jpg,.jpeg,.eps,.ai">
-<label for="b1">Bilder <small>(én fil per felt)</small></label>
-<input id="b1" type="file" name="bilde-1" accept="image/*"><br><br>
-<input type="file" name="bilde-2" accept="image/*"><br><br>
-<input type="file" name="bilde-3" accept="image/*"><br><br>
-<input type="file" name="bilde-4" accept="image/*"><br><br>
-<input type="file" name="bilde-5" accept="image/*">
+<label for="filer">Logo og bilder <small>(velg så mange du vil)</small></label><input id="filer" type="file" name="fil" multiple accept="image/*,.svg,.pdf,.eps,.ai">
 <label for="epost">E-post som skal få henvendelsene</label><input id="epost" type="email" name="epost-henvendelser">
 <label for="tlf">Telefonnummer på siden</label><input id="tlf" type="tel" name="telefon">
 <label for="omr">Område dere dekker</label><input id="omr" type="text" name="omrade">
 <label for="sert">Sertifiseringer og merker <small>(valgfritt)</small></label><textarea id="sert" name="sertifiseringer" rows="3"></textarea>
 <label for="annet">Noe annet vi bør vite? <small>(valgfritt)</small></label><textarea id="annet" name="annet" rows="3"></textarea>
 <button type="submit">Send inn</button>
-<p class="n">Maks 8 MB per innsending. Har dere flere eller større bilder, kan dere sende flere ganger.</p>
+<p class="n" id="st">Hver fil kan være opptil 8 MB, og dere kan sende så mange filer dere vil.</p>
 </form></div>
-<script>document.querySelector('form').addEventListener('submit',function(e){var t=0;this.querySelectorAll('input[type=file]').forEach(function(i){if(i.files[0])t+=i.files[0].size});if(t>8e6){e.preventDefault();alert('Filene er til sammen over 8 MB. Send færre bilder nå og resten i en ny innsending.')}});</script>
+<script>(function(){var f=document.querySelector('form'),st=document.getElementById('st');
+f.addEventListener('submit',async function(e){e.preventDefault();var inp=document.getElementById('filer'),files=[].slice.call(inp.files),big=files.filter(function(x){return x.size>8e6});
+if(big.length){alert('Disse filene er over 8 MB og må gjøres mindre først: '+big.map(function(x){return x.name}).join(', '));return}
+var btn=f.querySelector('button');btn.disabled=true;
+function base(){var d=new FormData(f);d.delete('fil');return d}
+try{var d=base();d.set('annet',(d.get('annet')||'')+(files.length?' ['+files.length+' filer sendes separat]':''));await fetch('/',{method:'POST',body:d});
+for(var i=0;i<files.length;i++){st.textContent='Laster opp fil '+(i+1)+' av '+files.length+' ...';var x=new FormData();x.append('form-name',f.getAttribute('name'));x.append('navn',f.navn.value);x.append('annet','Fil '+(i+1)+' av '+files.length);x.append('fil',files[i]);
+var r=await fetch('/',{method:'POST',body:x});if(!r.ok)throw new Error(files[i].name)}
+location.href='takk.html'}catch(err){btn.disabled=false;st.textContent='Noe gikk galt med '+err.message+'. Prøv igjen, eller send den på e-post til erlend@elevatemarketing.no.'}});})();</script>
 </body></html>
