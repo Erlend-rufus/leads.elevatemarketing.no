@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Synlighet mot skadebehandlere – utkast</title>
+<!-- UTKAST: visualisering av annonser mot skadebehandlere. Ingen sporing. -->
+<style>
+:root{--navy:#002855;--sky:#EDF4FA;--text:#212529;--line:#E2E2E2;--muted:#5b6470}
+*{box-sizing:border-box}body{margin:0;font-family:'Poppins',Arial,sans-serif;color:var(--text);background:#fff;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.15;color:var(--navy);margin:56px 0 14px;max-width:760px}
+.lead{font-size:18px;color:var(--muted);max-width:700px;margin:0 0 48px}
+h2{color:var(--navy);font-size:24px;margin:0 0 8px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:16px;margin:64px 0 24px}
+.num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:600}
+.step p{margin:0;color:var(--muted);max-width:680px}
+.stage{background:var(--sky);border-radius:14px;padding:40px 24px;display:flex;justify-content:center;align-items:center;gap:28px;flex-wrap:wrap}
+/* banner */
+.banner{width:600px;max-width:100%;aspect-ratio:1200/627;background:var(--navy);color:#fff;border-radius:6px;position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr}
+.banner .tx{padding:30px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.banner .tx img{width:120px}
+.banner h3{font-size:25px;line-height:1.18;margin:0}
+.banner .sub{font-size:13px;opacity:.85;margin-top:10px}
+.banner .cta{align-self:flex-start;background:#fff;color:var(--navy);font-weight:600;font-size:13px;padding:8px 14px;border-radius:4px}
+.banner .ph{background:url(../img/b2.webp) center/cover}
+.cap{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+/* linkedin mock */
+.laptop{width:760px;max-width:100%}
+.screen{background:#f4f2ee;border:10px solid #1d1f23;border-radius:12px 12px 0 0;padding:18px;display:grid;grid-template-columns:150px 1fr;gap:16px}
+.base{height:16px;background:#2b2e33;border-radius:0 0 14px 14px;width:110%;margin-left:-5%}
+.side{background:#fff;border-radius:8px;height:180px}
+.post{background:#fff;border-radius:8px;padding:12px 0}
+.ph-row{display:flex;gap:10px;align-items:center;padding:0 12px}
+.ph-row img{width:40px;height:40px;border-radius:4px;background:var(--navy);padding:6px}
+.ph-row b{font-size:13px;display:block}.ph-row span{font-size:11px;color:#666}
+.post p{font-size:12.5px;padding:0 12px;margin:10px 0}
+.post .banner{width:100%;border-radius:0}
+.post .banner h3{font-size:19px}.post .banner .tx{padding:18px}.post .banner .tx img{width:86px}.post .banner .sub{font-size:11px}
+.fake{height:10px;background:#e7e5e0;border-radius:5px;margin:8px 12px}
+.tag{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:13.5px;max-width:300px}
+.tag b{color:var(--navy);display:block;margin-bottom:6px}
+.tag ul{margin:0;padding-left:18px}
+/* phone mock */
+.phone{width:270px;background:#1d1f23;border-radius:34px;padding:12px}
+.ps{background:#fff;border-radius:24px;overflow:hidden;height:540px}
+.news{padding:14px}.news .nh{font-weight:700;font-size:15px;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px}
+.news h4{font-size:16px;line-height:1.25;margin:0 0 8px}
+.ad{margin:12px 0;border:1px solid var(--line)}.ad small{display:block;font-size:9px;color:#888;padding:2px 4px}
+.mr{width:100%;aspect-ratio:300/250;background:var(--navy);color:#fff;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.mr img{width:90px}.mr h5{font-size:17px;line-height:1.2;margin:0}.mr .cta{align-self:flex-start;background:#fff;color:var(--navy);font-size:11px;font-weight:600;padding:6px 10px;border-radius:3px}
+.map{width:300px;max-width:100%;aspect-ratio:1;border-radius:12px;background:#dfe7ee;position:relative;overflow:hidden}
+.map:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 38px,#fff 38px 41px),repeating-linear-gradient(90deg,transparent 0 52px,#fff 52px 55px)}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--navy);background:rgba(0,40,85,.12)}
+.pin{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--navy);transform:translate(-50%,-50%);box-shadow:0 0 0 4px #fff}
+.note{background:#fff8e6;border:1px solid #f0d98a;border-radius:10px;padding:16px 18px;font-size:14px;margin:56px 0}
+footer{margin-top:72px;padding:28px 0;background:var(--navy);color:#fff;font-size:13px}
+@media(max-width:700px){.screen{grid-template-columns:1fr}.side{display:none}.banner{grid-template-columns:1fr}.banner .ph{display:none}}
+</style></head><body>
+<header><div class="wrap"><img src="../img/logo-navy.png" alt="Servicealliansen" width="160" height="30"></div></header>
+<main class="wrap">
+<h1>Synlighet der skadebehandlerne er</h1>
+<p class="lead">Skadebehandlere søker ikke etter leverandører i Google. Derfor går vi til dem: annonser som viser Servicealliansen i feeden og på nettsidene de leser i løpet av arbeidsdagen, slik at navnet sitter når neste skade skal fordeles.</p>
+
+<div class="step"><div class="num">1</div><div><h2>Banneret</h2><p>Ett enkelt budskap og én tydelig avsender. Vi lager flere varianter per tjeneste og bytter dem jevnlig, så annonsen ikke blir til tapet.</p></div></div>
+<div class="stage"><div>
+<div class="banner"><div class="tx"><img src="../img/logo-white-real.png" alt="Servicealliansen"><div><h3>Skadebegrensning, tømrer og gjenoppbygging.</h3><div class="sub">Én leverandør, lokale avdelinger over hele landet.</div></div><span class="cta">Se lokasjonene</span></div><div class="ph"></div></div>
+<div class="cap">LinkedIn-annonse, 1200 × 627</div></div></div>
+
+<div class="step"><div class="num">2</div><div><h2>Slik ser skadebehandleren det på LinkedIn</h2><p>LinkedIn lar oss velge mottakere ut fra arbeidsgiver og stilling. Annonsen vises bare for dem som jobber med skadeoppgjør i forsikringsselskapene, og ikke for folk flest.</p></div></div>
+<div class="stage">
+<div class="laptop"><div class="screen"><div class="side"></div><div>
+<div class="post"><div class="fake" style="width:55%"></div><div class="fake" style="width:35%"></div></div>
+<div class="post" style="margin-top:12px"><div class="ph-row"><img src="../img/mark-white.png" alt=""><div><b>Servicealliansen</b><span>Sponset</span></div></div>
+<p>Vannskade i et næringsbygg? Vi tar skadebegrensningen, tørkingen og gjenoppbyggingen, med lokale avdelinger der kundene deres er.</p>
+<div class="banner"><div class="tx"><img src="../img/logo-white-real.png" alt=""><div><h3>Skadebegrensning, tømrer og gjenoppbygging.</h3><div class="sub">Én leverandør, lokale avdelinger over hele landet.</div></div><span class="cta">Se lokasjonene</span></div><div class="ph"></div></div>
+</div></div></div><div class="base"></div></div>
+<div class="tag"><b>Målretting</b><ul><li>Arbeidsgiver: de 4–5 største forsikringsselskapene i Norge</li><li>Stilling: skadebehandler, skadeoppgjør, takstmann</li><li>Område: Norge</li><li>Liten fast budsjettramme, vises jevnt over året</li></ul></div>
+</div>
+
+<div class="step"><div class="num">3</div><div><h2>Og på mobilen, rundt forsikringskontorene</h2><p>I Google og Meta kan vi i tillegg vise banneret til folk som oppholder seg rundt forsikringsselskapenes kontorer, når de leser nyheter og andre nettsider. Det treffer bredere enn LinkedIn, så vi bruker det i små doser og sammen med retargeting.</p></div></div>
+<div class="stage">
+<div class="phone"><div class="ps"><div class="news"><div class="nh">Nyheter</div><h4>Ny rapport: flere vannskader i næringsbygg etter mild vinter</h4><div class="fake" style="margin:6px 0"></div><div class="fake" style="margin:6px 0;width:80%"></div>
+<div class="ad"><small>Annonse</small><div class="mr"><img src="../img/logo-white-real.png" alt=""><h5>Skadebegrensning, tømrer og gjenoppbygging.</h5><span class="cta">Se lokasjonene</span></div></div>
+<div class="fake" style="margin:6px 0"></div><div class="fake" style="margin:6px 0;width:70%"></div></div></div></div>
+<div><div class="map"><div class="ring" style="left:18%;top:20%;width:110px;height:110px"></div><div class="pin" style="left:calc(18% + 55px);top:calc(20% + 55px)"></div><div class="ring" style="left:52%;top:52%;width:110px;height:110px"></div><div class="pin" style="left:calc(52% + 55px);top:calc(52% + 55px)"></div></div><div class="cap">Radius rundt forsikringskontorer (illustrasjon)</div></div>
+</div>
+
+<div class="note"><b>Ærlig forbehold:</b> Dette er merkevarebygging, ikke en kanal for direkte henvendelser. Vi måler at banneret blir sett av riktige personer, og om flere oppdrag kommer fra selskapene over tid. Vi lover ikke et antall oppdrag.</div>
+</main>
+<footer><div class="wrap">Utkast fra Elevate Marketing til Servicealliansen. Overskriften i nyhetsartikkelen er oppdiktet og brukes kun for å vise plasseringen.</div></footer>
+</body></html>
