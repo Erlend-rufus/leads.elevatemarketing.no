@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Markedsføring 2027 – forslag til Servicealliansen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002855;--sky:#EDF4FA;--text:#212529;--line:#E2E2E2;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:'Poppins',Arial,sans-serif;font-size:16px;line-height:1.5;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{background:var(--white);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+header img{height:30px;width:auto}
+.tel{color:var(--navy);text-decoration:none;font-weight:600;font-size:17px}
+.tel small{display:block;font-weight:400;font-size:12px;color:#6b7280;text-align:right}
+h1,h2,h3{color:var(--navy);font-weight:600;line-height:1.2}
+h1{font-size:clamp(32px,4.4vw,52px);padding-bottom:24px}
+h2{font-size:clamp(26px,3vw,32px);padding-bottom:16px}
+h3{font-size:clamp(20px,2.2vw,24px);padding-bottom:8px}
+p.lead{font-size:18px;line-height:1.9;color:var(--navy)}
+.btn{display:inline-block;font-family:inherit;font-size:18px;font-weight:400;text-transform:uppercase;letter-spacing:.3px;text-decoration:none;padding:15px 50px 15px 40px;border:2px solid var(--navy);background:var(--navy);color:var(--white);cursor:pointer;border-radius:0;line-height:1.3;transition:background .15s,color .15s}
+.btn:hover{background:#013a7a;border-color:#013a7a}
+.btn.sec{background:transparent;color:var(--navy)}
+.btn.sec:hover{background:var(--navy);color:var(--white)}
+.btns{display:flex;flex-wrap:wrap;gap:14px;padding-top:8px}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.hero{position:relative;padding:48px 0 56px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.hero .band{position:absolute;left:0;top:96px;width:52%;height:calc(100% - 152px);background:var(--sky);z-index:0}
+.hero .copy{position:relative;z-index:1;padding:40px 0}
+.crumb{font-size:13px;color:#6b7280;padding-bottom:10px}.crumb span{margin:0 6px}
+.hero .pic{position:relative;z-index:1}
+.hero .pic img{width:100%;aspect-ratio:4/3;object-fit:cover;position:relative;z-index:1}
+.hero .pic::after{content:"";position:absolute;right:-28px;bottom:-28px;width:55%;height:55%;background:var(--sky);z-index:0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px}.hero .band{width:100%;top:0;height:100%}.hero .copy{padding:24px 0 0}.hero .pic::after{right:-12px;bottom:-12px}}
+section{padding:72px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:1fr;gap:28px}}
+.two img{aspect-ratio:4/3;object-fit:cover;width:100%}
+ul.list{list-style:none;padding-top:8px}
+ul.list li{position:relative;padding:10px 0 10px 28px;font-size:18px;color:var(--navy);line-height:1.6;border-bottom:1px solid var(--line)}
+ul.list li::before{content:"";position:absolute;left:0;top:23px;width:14px;height:2px;background:var(--navy)}
+.sky{background:var(--sky)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:12px}
+.cards .card{background:var(--white);padding:32px 28px}
+.cards .card b{display:block;color:var(--navy);font-size:14px;font-weight:600;padding-bottom:12px}
+.cards .card p{color:var(--navy);line-height:1.7}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:8px}
+.cols p{color:var(--navy);line-height:1.8}
+@media(max-width:860px){.cards,.cols{grid-template-columns:1fr}}
+#meld .inner{max-width:760px}
+.f{display:flex;flex-direction:column;gap:28px;padding-top:12px}
+fieldset{border:0;min-width:0}
+legend,label.l{display:block;font-weight:600;color:var(--navy);font-size:17px;padding-bottom:10px}
+.opt{font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;width:1px;height:1px}
+.chip span{display:inline-block;border:1.5px solid var(--navy);color:var(--navy);padding:10px 18px;font-size:15px;cursor:pointer;background:var(--white);line-height:1.3}
+.chip input:checked+span{background:var(--navy);color:var(--white)}
+.chip input:focus-visible+span{outline:3px solid var(--navy);outline-offset:3px}
+input[type=text],input[type=tel],input[type=email]{width:100%;font-family:inherit;font-size:17px;color:var(--text);padding:14px 16px;border:1px solid var(--line);border-radius:0;background:var(--white)}
+input:focus{border-color:var(--navy);outline:3px solid var(--navy);outline-offset:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:600px){.row2{grid-template-columns:1fr}}
+.ck{display:flex;gap:12px;align-items:flex-start;color:var(--navy);font-size:15px;line-height:1.6}
+.ck input{width:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--navy)}
+.ck a{color:var(--navy)}
+.hint{font-size:14px;color:#6b7280;padding-top:12px}
+footer{background:var(--navy);color:var(--white);padding:40px 0}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer img{height:26px;width:auto}
+footer p{font-size:14px;opacity:.85}footer a{color:var(--white)}
+.locs{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px}.locs span{border:1.5px solid var(--navy);color:var(--navy);padding:8px 16px;font-size:15px}
+.demo{background:var(--sky);color:var(--navy);font-size:14px;text-align:center;padding:10px 16px}.demo a{color:var(--navy);font-weight:600}
+
+.big{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:20px}
+.big div{background:var(--white);padding:28px 24px}
+.big b{display:block;font-size:clamp(26px,3vw,36px);color:var(--navy);font-weight:600;line-height:1.1}
+.big span{font-size:14px;color:#6b7280}
+@media(max-width:860px){.big{grid-template-columns:1fr 1fr}}
+table{width:100%;border-collapse:collapse;margin-top:12px;background:var(--white)}
+th,td{text-align:left;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--navy);line-height:1.6}
+th{font-size:14px;font-weight:600;background:var(--sky)}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+tr.sum td{border-top:2px solid var(--navy);font-weight:600}
+@media(max-width:700px){.tbl thead{display:none}.tbl tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.tbl td{display:block;border:0;padding:4px 16px}.tbl td:first-child{font-weight:600}}
+ol.pri{list-style:none;counter-reset:p;padding-top:8px}
+ol.pri li{counter-increment:p;position:relative;padding:18px 0 18px 64px;border-bottom:1px solid var(--line);color:var(--navy);font-size:17px;line-height:1.7}
+ol.pri li::before{content:counter(p,decimal-leading-zero);position:absolute;left:0;top:14px;font-size:28px;font-weight:600;color:var(--navy);opacity:.35}
+.ex{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding-top:12px}
+.ex a{display:block;background:var(--white);text-decoration:none;color:var(--navy)}
+.ex a img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.ex a div{padding:20px 22px}.ex a b{display:block;font-size:17px;padding-bottom:6px}.ex a span{font-size:14px;color:#6b7280}
+@media(max-width:860px){.ex{grid-template-columns:1fr}}
+.note{font-size:14px;color:#6b7280;padding-top:12px}
+</style></head><body>
+<!-- Tilbudsside for Servicealliansen. Ingen sporing. -->
+<header><div class="wrap">
+<img src="../img/logo-navy.png" alt="Servicealliansen" width="160" height="30">
+<a class="btn sec" href="Servicealliansen-markedsforing-2027.pdf" download style="padding:10px 22px;font-size:14px">Last ned PDF</a>
+</div></header>
+
+<div class="hero"><div class="band"></div><div class="wrap">
+<div class="copy">
+<p class="crumb">Forslag fra Elevate Marketing<span>·</span>Desember 2026</p>
+<h1>Markedsføring 2027</h1>
+<p class="lead">Én samlet innsats innenfor rammen på 360 000 kr: synlighet for tømrer og skadebegrensning på alle lokasjoner, rekruttering av tømrere gjennom året, og lokale sider på servicealliansen.no som sender hver henvendelse til riktig avdeling.</p>
+<div class="btns"><a class="btn" href="#fordeling">Se fordelingen</a><a class="btn sec" href="Servicealliansen-markedsforing-2027.pdf" download>Last ned PDF</a></div>
+</div>
+<div class="pic"><img src="../img/b4.webp" alt="Tømrer fra Servicealliansen på jobb" width="1200" height="900"></div>
+</div></div>
+
+<section style="padding-top:24px"><div class="wrap">
+<div class="big">
+<div><b>360 000 kr</b><span>samlet ramme for 2027</span></div>
+<div><b>18</b><span>lokasjoner med egne sider</span></div>
+<div><b>4</b><span>byer med hovedvekt i rekruttering</span></div>
+<div><b>1</b><span>rapport i måneden, per tjeneste og lokasjon</span></div>
+</div>
+</div></section>
+
+<section class="sky"><div class="wrap">
+<h2>Prioriteringer</h2>
+<ol class="pri">
+<li><b>Tømrer og skadebegrensning</b> på alle 18 lokasjoner, i Google og AI-søk. Første prioritet.</li>
+<li><b>Rekruttering</b> av tømrere og andre fagfolk gjennom hele året, med hovedvekt på Bergen, Oslo, Drammen og Telemark.</li>
+<li><b>Lokale sider på servicealliansen.no</b> per lokasjon og tjeneste, med skjema som sender henvendelsen til riktig avdeling.</li>
+<li><b>Maling, asbest, renhold/eiendomsdrift og befaring</b> får egne sider og søkeord med lite annonsebudsjett. Søkevolumet er lavt, så her handler det mest om å bli funnet når noen faktisk leter.</li>
+</ol>
+</div></section>
+
+<section><div class="wrap">
+<h2>Hvem vi når, og hvordan</h2>
+<table class="tbl">
+<thead><tr><th>Målgruppe</th><th>Kanal</th><th>Rolle</th></tr></thead>
+<tr><td>Bedrifter, facility managers og eiendomsforvaltere</td><td>Google-søk, f.eks. «vannskade næringsbygg»</td><td>Hovedkanal. Dette er den delen av målgruppen som faktisk søker.</td></tr>
+<tr><td>Skadebehandlere i de 4–5 største forsikringsselskapene</td><td>Liten LinkedIn-kampanje</td><td>Merkevarebygging. De velger ikke leverandør fra en annonse, men navnet skal være kjent.</td></tr>
+<tr><td>Offentlige oppdragsgivere</td><td>Anbud og rammeavtaler</td><td>Annonser holder bare navnet synlig. Oppdragene vinnes i anbud.</td></tr>
+<tr><td>Besøkende som ikke tok kontakt</td><td>Display som retargeting, eventuelt geo-avgrenset rundt kundenes kontorer</td><td>Støttekanal, ikke hovedkanal.</td></tr>
+<tr><td>Tømrere og fagfolk</td><td>Meta (Facebook og Instagram)</td><td>Rekruttering. Tømrere søker sjelden aktivt, men ser annonser i feeden.</td></tr>
+<tr><td>Eksisterende kunder</td><td>E-post og SMS</td><td>Der det er samtykke eller kundeforhold.</td></tr>
+</table>
+<p class="note">I tillegg: Google Bedriftsprofil for hver lokasjon, og GEO-arbeid slik at ChatGPT, Gemini og Googles AI-svar forstår hva dere gjør og hvor. Vi annonserer ikke mot privatpersoner med skade.</p>
+</div></section>
+
+<section class="sky" id="fordeling"><div class="wrap two" style="align-items:start">
+<div>
+<h2>Fordeling per måned</h2>
+<table>
+<tr><td>Annonser (Google, Meta, LinkedIn, retargeting)</td><td class="n">16 750 kr</td></tr>
+<tr><td>Honorar Elevate</td><td class="n">10 000 kr</td></tr>
+<tr><td>Drift av nettside</td><td class="n">2 000 kr</td></tr>
+<tr><td>Bygging av nettside (15 000 kr over 12 måneder)</td><td class="n">1 250 kr</td></tr>
+<tr class="sum"><td>Sum per måned</td><td class="n">30 000 kr</td></tr>
+<tr class="sum"><td>Sum for året</td><td class="n">360 000 kr</td></tr>
+</table>
+</div>
+<div>
+<h3>Honoraret dekker</h3>
+<p style="color:var(--navy);line-height:1.8;padding-bottom:20px">Strategi, oppsett og daglig drift av annonsene, annonsetekster og bannere, rekrutteringskampanjer, GEO-arbeid, bedriftsprofilene, et ukentlig møte på 30 minutter og en månedlig rapport.</p>
+<h3>Driften dekker</h3>
+<p style="color:var(--navy);line-height:1.8">Hosting og domene/DNS, teknisk vedlikehold, sikkerhetsoppdateringer, feilretting, sikkerhetskopiering, mindre innholdsendringer og løpende forbedring av sider og skjema.</p>
+</div>
+</div></section>
+
+<section><div class="wrap two">
+<div>
+<h2>Måling</h2>
+<p class="lead">Hver henvendelse merkes med tjeneste, lokasjon og kilde. Vi rapporterer kostnad per henvendelse og kostnad per søknad. Hvis avdelingene melder tilbake hvilke henvendelser som ble oppdrag, styrer vi mot oppdrag og ikke bare mot skjema.</p>
+</div>
+<img src="../img/b2.webp" alt="Servicealliansen på oppdrag" width="1200" height="900" loading="lazy">
+</div></section>
+
+<section class="sky"><div class="wrap">
+<h2>Slik kan det se ut</h2>
+<div class="ex">
+<a href="../"><img src="../img/b4.webp" alt="" loading="lazy"><div><b>Skadebegrensning og tømrer i Bergen</b><span>Landingsside med skjema</span></div></a>
+<a href="../tomrer/"><img src="../img/b3.webp" alt="" loading="lazy"><div><b>Rekruttering av tømrere</b><span>Landingsside og annonser</span></div></a>
+<a href="../eiendomsdrift/"><img src="../img/b1.webp" alt="" loading="lazy"><div><b>Eiendomsdrift for borettslag</b><span>Kampanje og landingsside</span></div></a>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Video (tillegg, eks. mva.)</h2>
+<table>
+<tr><td>Liten: halv dag, 3–4 korte videoer</td><td class="n">8 900 kr</td></tr>
+<tr><td>Standard: hel dag, 8–10 korte videoer og én film til nettsiden</td><td class="n">16 900 kr</td></tr>
+<tr><td>Rekruttering: hel dag med ansatte på jobb, 4–6 korte videoer og én film</td><td class="n">14 900 kr</td></tr>
+</table>
+<p class="note">Reise utenfor Bergen kommer i tillegg til kostpris.</p>
+</div></section>
+
+<section class="sky"><div class="wrap two" style="align-items:start">
+<div>
+<h2>Litt lenger frem</h2>
+<p class="lead">Det er alltid behov for flinke folk. Når vi har vist resultater, anbefaler vi et eget, øremerket budsjett til employer branding, med sider og annonser som går hele tiden. Da når dere de beste tømrerne, ikke bare de som tilfeldigvis ser etter jobb når dere trenger folk.</p>
+</div>
+<div>
+<h2>Spørsmål til dere</h2>
+<ul class="list">
+<li>Hvem på hver avdeling skal motta henvendelsene?</li>
+<li>Skal ROT-selskapene inn i dette budsjettet?</li>
+<li>Kommer finansieringsløsningen for privatkunder, og når?</li>
+</ul>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<img src="../img/logo-white-real.png" alt="Servicealliansen" width="140" height="26">
+<p>Forslag fra Elevate Marketing · EngeCo AS, org.nr. 924 490 926 · <a href="Servicealliansen-markedsforing-2027.pdf" download>Last ned PDF</a></p>
+</div></footer>
+</body></html>
