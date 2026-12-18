@@ -1,7 +1,7 @@
 /* =====================================================================
    params.js · S1 og S2
    De leddene i parameterkjeden (ARBEIDSORDRE punkt 7) som ligger i koden:
-     S1  location.search → skjulte felter i Typeform-embeden
+     S1  (fjernet, se skjema.js)
      S2  location.search → Calendly-URL med forhåndsutfylling og utm
    Alle verdier encodeURIComponent-es. Manglende parametere ødelegger
    ingenting: /book uten parametere viser kalenderen uten forhåndsutfylling.
@@ -36,34 +36,8 @@
     document.head.appendChild(s);
   }
 
-  /* ---------- S1: Typeform, inline ---------- */
-  var tf = document.getElementById('typeform-vert');
-  if (tf) {
-    var id = String(cfg.typeformId || '').trim();
-    if (erPlassholder(id)) {
-      melding(tf, 'Skjemaet er ikke koblet til ennå',
-        'Fyll inn <code>typeformId</code> i <code>assets/js/config.js</code>. Se KONFIG.md.');
-    } else {
-      /* Samme feltnavn må finnes som Hidden Fields i Typeform-skjemaet.
-         Verdiene sendes rå: Typeforms SDK URL-koder dem selv når den bygger
-         adressen til iframen, så encodeURIComponent her hadde gitt dobbel
-         koding («Høst» → «H%C3%B8st» i Typeform). Komma er SDK-ens skilletegn
-         og escapes med bakstrek, slik SDK-en forventer. */
-      var skjulte = [];
-      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid']
-        .forEach(function (k) { var v = param(k); if (v) skjulte.push(k + '=' + v.replace(/,/g, '\\,')); });
-
-      var el = document.createElement('div');
-      /* Live embed-ID (26 tegn) eller klassisk form-ID. Begge tar data-tf-hidden. */
-      el.setAttribute(/^[0-9A-Z]{26}$/.test(id) ? 'data-tf-live' : 'data-tf-widget', id);
-      if (skjulte.length) el.setAttribute('data-tf-hidden', skjulte.join(','));
-      /* Inline også på mobil. Uten denne åpner Typeform fullskjerm ved trykk. */
-      el.setAttribute('data-tf-inline-on-mobile', '');
-      el.setAttribute('data-tf-opacity', '100');
-      tf.appendChild(el);
-      lastSkript('https://embed.typeform.com/next/embed.js');
-    }
-  }
+  /* S1 (Typeform) er fjernet i desember 2026. Skjemaet er nå et eget
+     HTML-skjema som håndteres av skjema.js. */
 
   /* ---------- S2: Calendly, inline ---------- */
   var cal = document.getElementById('calendly-vert');

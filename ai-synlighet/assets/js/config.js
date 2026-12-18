@@ -8,10 +8,6 @@
    så en halvferdig konfigurasjon aldri sender noe til Meta.
    ===================================================================== */
 window.EM_CONFIG = {
-  /* Typeform: ID-en fra Share → Embed. Live embed-ID (26 tegn) eller
-     klassisk form-ID, begge virker. Fylt inn 5. september 2026. */
-  typeformId: '01M1RDJV3MB42C0DW33CDCNJ4T',
-
   /* Calendly: https://calendly.com/<calendlyKonto>/<calendlySlug>
      Fylt inn 5. september 2026, fra den korte lenken
      calendly.com/d/d2jt-xw6-hwn/regnskapsforer-ai-synlighet. */

@@ -398,3 +398,12 @@ html:not(.js) .faq-ikon{display:none}
 .personvern-inn p + p{margin-top:14px}
 .personvern-inn .knapp{margin-top:18px;max-width:320px;min-height:52px}
 .personvern-inn .sist{margin-top:40px;color:var(--gra);font-size:16px}
+
+/* Eget leadskjema (erstatter Typeform, desember 2026) */
+.em-skjema{display:grid;gap:16px;background:var(--hvit);border:1px solid var(--linje);border-radius:12px;padding:24px}
+.em-skjema label{display:grid;gap:6px;font-size:16px;line-height:1.4}
+.em-skjema input,.em-skjema select{font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--linje);border-radius:8px;background:#fff;color:inherit;width:100%}
+.em-skjema input:focus,.em-skjema select:focus{outline:2px solid currentColor;outline-offset:1px}
+.em-skjema button{justify-self:start}
+.em-skjema button:disabled{opacity:.6;cursor:wait}
+.skjema-feil{color:#B3261E;font-size:15px}
