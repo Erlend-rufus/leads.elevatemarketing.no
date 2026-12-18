@@ -29,7 +29,7 @@ h1{font-size:clamp(2rem,6vw,3.2rem)}h2{font-size:1.5rem}
 .kasse{display:grid;gap:10px;background:#fff;border:1px solid var(--sand);border-radius:var(--r);padding:18px}
 .ex{height:52px;border-radius:10px;border:0;font:600 1rem var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
 .ex b{font-weight:400;font-size:.9rem}
-.vipps{background:#FF5B24;color:#fff}.vlogo{font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+.vlogo{font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
 .apple{background:#000;color:#fff}.gpay{background:#fff;color:#3c4043;border:1.5px solid #dadce0}
 .eller{display:flex;align-items:center;gap:10px;color:var(--demp);font-size:.85rem}.eller::before,.eller::after{content:"";flex:1;height:1px;background:var(--sand)}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:15px 22px;border-radius:999px;font:600 1rem/1 var(--sans);text-decoration:none;border:2px solid var(--natt);cursor:pointer}
@@ -62,7 +62,7 @@ h1{font-size:clamp(2rem,6vw,3.2rem)}h2{font-size:1.5rem}
 .utkast{justify-self:start;background:#fff3e4;color:#8a5a2b;font-size:.8rem;padding:6px 10px;border-radius:8px}
 @media (max-width:859px){.p-bilde{aspect-ratio:16/10}.p-bilde img{object-position:center 30%}}
 .hurtig{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--krem);border-top:1px solid var(--sand);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;transform:translateY(110%);transition:transform .25s}
-.hurtig.vis{transform:none}.hurtig span{flex:1;font-weight:600;color:var(--natt);font-size:.95rem;line-height:1.2}.hurtig button{border:0;border-radius:999px;background:#ff5b24;color:#fff;font:600 1rem var(--sans);padding:12px 20px;min-height:48px}
+.hurtig.vis{transform:none}.hurtig span{flex:1;font-weight:600;color:var(--natt);font-size:.95rem;line-height:1.2}.hurtig button{border:0;border-radius:999px;background:#1D2D4B;color:#fff;font:600 1rem var(--sans);padding:12px 20px;min-height:48px}
 @media (min-width:860px){.hurtig{display:none}}
 footer a{display:inline-block;padding:10px 0}
 </style></head><body>
@@ -78,23 +78,22 @@ footer a{display:inline-block;padding:10px 0}
     <p class="ingress">Årsprogram med styrketrening for hund: faste samlinger gjennom hele året, personlig oppfølging og hjelp til progresjon. Oppstart januar 2027.</p>
     <ul class="inn"><li>Funksjonsanalyse ved oppstart</li><li>Faste samlinger hele året</li><li>Kun 4 ekvipasjer</li></ul>
     <div class="kasse" data-navn="Dynamisk STERK" data-pris="kr [pris]">
-      <button class="ex vipps" type="button" data-metode="Vipps"><b>Betal med</b> <span class="vlogo">vipps</span></button>
       <button class="ex apple" type="button" data-metode="Apple Pay"><b>Betal med</b> Apple Pay</button>
       <button class="ex gpay" type="button" data-metode="Google Pay"><b>Betal med</b> G Pay</button>
       <div class="eller"><span>eller</span></div>
-      <button class="btn btn-fylt full" type="button" data-metode="kurv">Legg i handlekurv</button>
+      <button class="btn btn-fylt full" type="button" data-metode="kort">Betal med kort</button>
       
       <p class="test">Skisse: knappene er ikke koblet til betaling</p>
     </div>
   </div>
 </main>
-<section class="wrap mer"><div class="passer"><div><h2>Passer for</h2><ul class="ja"><li>Deg som vil trene hele året med oppfølging</li><li>Hunder som har gått grunnkurs</li></ul></div><div><h2>Passer ikke for</h2><ul class="nei"><li>Hunder med uavklart skade, start med behandling</li></ul></div></div><h2>Spørsmål og svar</h2><div class="faq"><details><summary>Hva tar jeg med?</summary><p>Godbiter, vann og en matte eller et teppe til hunden.</p></details><details><summary>Hva om hunden blir syk?</summary><p>Ta kontakt så snart som mulig, så finner vi en løsning.</p></details><details><summary>Kan jeg betale med Vipps?</summary><p>Ja, og med kort, Apple Pay og Google Pay.</p></details></div><p class="utkast">Utkast: passer for, steg og svar må kvalitetssikres av Benedicte.</p><!-- PLACEHOLDER: faglig innhold kvalitetssikres av Benedicte --></section>
+<section class="wrap mer"><div class="passer"><div><h2>Passer for</h2><ul class="ja"><li>Deg som vil trene hele året med oppfølging</li><li>Hunder som har gått grunnkurs</li></ul></div><div><h2>Passer ikke for</h2><ul class="nei"><li>Hunder med uavklart skade, start med behandling</li></ul></div></div><h2>Spørsmål og svar</h2><div class="faq"><details><summary>Hva tar jeg med?</summary><p>Godbiter, vann og en matte eller et teppe til hunden.</p></details><details><summary>Hva om hunden blir syk?</summary><p>Ta kontakt så snart som mulig, så finner vi en løsning.</p></details><details><summary>Hvordan kan jeg betale?</summary><p>Med kort, Apple Pay eller Google Pay.</p></details></div><p class="utkast">Utkast: passer for, steg og svar må kvalitetssikres av Benedicte.</p><!-- PLACEHOLDER: faglig innhold kvalitetssikres av Benedicte --></section>
 <section class="wrap flere"><h2>Andre tjenester</h2><div class="andre"><a href="../konsultasjon/"><span>Betaling</span>Konsultasjon</a><a href="../behandling/"><span>Behandling</span>Behandlingstime</a><a href="../pt/"><span>PT-timer</span>PT-time</a><a href="../pt-klippekort/"><span>PT-timer</span>PT-klippekort, 5 timer</a><a href="../valpegym/"><span>Kurs · Trinn 1</span>Valpegym</a><a href="../fitness/"><span>Kurs · Trinn 2</span>Grunnferdigheter i fitness</a><a href="../cavaletti/"><span>Kurs · Trinn 3</span>Cavaletti Weekend</a><a href="../agility-styrke/"><span>Kurs · Trinn 3</span>Styrketrening for agilityhunden</a><a href="../massasje/"><span>Kurs · Senior</span>Massasje og stretching</a><a href="../gavekort/"><span>Gavekort</span>Gavekort</a></div></section>
 <footer class="bunn"><div class="wrap">Dynamisk Dyrehelse AS · Org.nr 923 316 191 · Vardesvingen 1, Fyllingsdalen · 994 89 662</div></footer>
 <div class="ok" id="ok" hidden role="dialog" aria-modal="true" aria-labelledby="ok-h"><div class="ok-boks"><div class="hake">✓</div><h2 id="ok-h">Takk!</h2><p id="ok-t"></p><button class="btn btn-fylt" type="button" id="ok-lukk">Lukk</button></div></div>
 <script>(function(){var k=document.querySelector('.kasse'),ok=document.getElementById('ok'),t=document.getElementById('ok-t'),sist;
 k.addEventListener('click',function(e){var b=e.target.closest('[data-metode]');if(!b)return;sist=b;var m=b.dataset.metode;
-t.textContent=m==='kurv'?k.dataset.navn+' er lagt i handlekurven. (Testversjon.)':'Betaling med '+m+' for '+k.dataset.navn+' ('+k.dataset.pris+') ville startet nå. (Testversjon, ingen betaling.)';ok.hidden=false;document.getElementById('ok-lukk').focus()});
+t.textContent='Betaling med '+m+' for '+k.dataset.navn+' ('+k.dataset.pris+') ville startet nå. (Testversjon, ingen betaling.)';ok.hidden=false;document.getElementById('ok-lukk').focus()});
 function lukk(){ok.hidden=true;if(sist)sist.focus()}document.getElementById('ok-lukk').onclick=lukk;document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ok.hidden)lukk()});ok.onclick=function(e){if(e.target===ok)lukk()}})();
-(function(){var k=document.querySelector('.kasse');if(!k||!('IntersectionObserver' in window))return;var v=k.querySelector('.vipps');var h=document.createElement('div');h.className='hurtig';h.innerHTML='<span></span><button type="button">Betal med Vipps</button>';h.querySelector('span').textContent=k.dataset.navn+' · '+k.dataset.pris;h.querySelector('button').onclick=function(){v.click()};document.body.appendChild(h);new IntersectionObserver(function(es){h.classList.toggle('vis',!es[0].isIntersecting&&es[0].boundingClientRect.top>0)}).observe(k)})();
+(function(){var k=document.querySelector('.kasse');if(!k||!('IntersectionObserver' in window))return;var v=k.querySelector('.apple');var h=document.createElement('div');h.className='hurtig';h.innerHTML='<span></span><button type="button">Betal nå</button>';h.querySelector('span').textContent=k.dataset.navn+' · '+k.dataset.pris;h.querySelector('button').onclick=function(){v.click()};document.body.appendChild(h);new IntersectionObserver(function(es){h.classList.toggle('vis',!es[0].isIntersecting&&es[0].boundingClientRect.top>0)}).observe(k)})();
 </script></body></html>
